@@ -1,0 +1,58 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EE1C25"/>
+      <stop offset="0.5" stop-color="#DA1620"/>
+      <stop offset="1" stop-color="#BC0C18"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="0.42" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#FFF8BC"/>
+      <stop offset="0.6" stop-color="#FFDE00"/>
+      <stop offset="1" stop-color="#F0BF00"/>
+    </radialGradient>
+
+    <!-- 布面褶皱：低频湍流位移，幅度适中不出黑边 -->
+    <filter id="wind" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- 掠过旗面的高光带 -->
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0"    stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1"    stop-color="#000000" stop-opacity="0.12"/>
+      <animateTransform attributeName="gradientTransform" type="translate"
+        values="-1.2 0; 1.2 0; -1.2 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- 星群随风轻摆 -->
+    <clipPath id="inner"><rect x="6" y="6" width="888" height="588" rx="2"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#inner)">
+    <rect x="0" y="0" width="900" height="600" fill="url(#red)"/>
+    <g filter="url(#wind)" opacity="0.98">
+      <rect x="-10" y="-10" width="920" height="620" fill="url(#red)"/>
+    </g>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 4 -3; -3 3; 0 0" dur="5s" repeatCount="indefinite"/>
+    <g fill="url(#gold)">
+      <polygon points="207.0,149.0 219.0,186.0 258.0,186.0 226.5,210.0 238.5,249.0 207.0,227.0 175.5,249.0 187.5,210.0 155.9,186.0 194.9,186.0"/>
+      <polygon points="333.0,105.9 339.1,123.6 358.0,123.6 342.8,134.7 348.8,152.4 333.0,141.3 317.2,152.4 323.2,134.7 308.0,123.6 326.9,123.6"/>
+      <polygon points="374.0,155.9 380.1,173.6 399.0,173.6 383.8,184.7 389.8,202.4 374.0,191.3 358.2,202.4 364.2,184.7 349.0,173.6 367.9,173.6"/>
+      <polygon points="376.0,225.9 382.1,243.6 401.0,243.6 385.8,254.7 391.8,272.4 376.0,261.3 360.2,272.4 366.2,254.7 351.0,243.6 369.9,243.6"/>
+      <polygon points="335.0,277.9 341.1,295.6 360.0,295.6 344.8,306.7 350.8,324.4 335.0,313.3 319.2,324.4 325.2,306.7 310.0,295.6 328.9,295.6"/>
+    </g>
+  </g>
+
+  <g clip-path="url(#inner)">
+    <rect x="0" y="0" width="900" height="600" fill="url(#shine)" style="mix-blend-mode:overlay"/>
+    <path d="M0,0 L900,0 L900,18 C720,34 540,4 330,22 C200,34 90,14 0,30 Z" fill="#000000" opacity="0.10"/>
+    <path d="M0,600 L900,600 L900,584 C720,570 540,596 350,578 C210,566 90,586 0,572 Z" fill="#000000" opacity="0.12"/>
+  </g>
+</svg>
